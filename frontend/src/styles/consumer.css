@@ -1,0 +1,450 @@
+.consumer-app { min-height: 100vh; background: var(--paper, #f7f7f2); color: var(--ink, #263631); --coupon-coral: #d95b39; }
+.consumer-app button, .consumer-app input, .consumer-app select { font: inherit; }
+.consumer-app button { cursor: pointer; }
+.consumer-app button:disabled { cursor: not-allowed; opacity: .55; }
+.consumer-app a { color: inherit; text-decoration: none; }
+.consumer-app :is(button, a, input, select):focus-visible { outline: 3px solid #e7644380; outline-offset: 4px; }
+.consumer-header { background: #fffdf9; border-bottom: 1px solid var(--line); }
+.consumer-header-inner { max-width: 1240px; min-height: 88px; padding: 0 28px; margin: auto; display: flex; align-items: center; gap: 60px; }
+.consumer-app .brand { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.consumer-app .brand-symbol { width: 42px; height: 45px; display: grid; place-items: center; background: var(--brand); color: white; border-radius: 12px 12px 12px 3px; }
+.consumer-app .brand-name { font-size: 25px; font-weight: 750; line-height: 1.15; letter-spacing: 1px; }
+.consumer-app .brand-en { font-size: 8px; letter-spacing: 1.1px; display: block; margin-top: 5px; font-weight: 600; }
+.consumer-app .desktop-nav { display: flex; gap: 34px; align-self: stretch; }
+.consumer-app .desktop-nav a { display: flex; position: relative; align-items: center; font-size: 14px; color: #69716c; font-weight: 550; white-space: nowrap; }
+.consumer-app .desktop-nav a.active { color: var(--ink); font-weight: 700; }
+.consumer-app .desktop-nav a.active::after { content: ''; position: absolute; bottom: 0; left: 14px; right: 14px; height: 3px; background: var(--brand); }
+.consumer-app .header-actions { display: flex; align-items: center; justify-content: flex-end; gap: 24px; flex: 1; }
+.consumer-app .header-location { border: 0; background: transparent; display: flex; align-items: center; gap: 7px; color: #616c64; font-size: 12px; white-space: nowrap; padding: 7px 0; }
+.consumer-app .mode-label { background: #f5e8d8; color: #91724c; border-radius: 3px; padding: 1px 4px; font-size: 9px; }
+.consumer-app .mode-label.real { background: #e5eee5; color: #496b55; }
+.consumer-app .merchant-link { display: flex; align-items: center; gap: 8px; border-left: 1px solid #dddcd2; padding-left: 24px; font-size: 12px; white-space: nowrap; }
+.consumer-main { max-width: 1240px; margin: 0 auto; padding: 0 28px 48px; min-height: calc(100vh - 170px); }
+.consumer-app .discovery-hero { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; min-height: 380px; gap: 50px; padding: 42px 0 40px; }
+.consumer-app .hero-eyebrow { display: flex; align-items: center; gap: 9px; color: #777d71; font-size: 11px; font-weight: 600; letter-spacing: 1.8px; }
+.consumer-app .hero-eyebrow > span { display: inline-block; width: 6px; height: 6px; background: var(--brand); border-radius: 50%; }
+.consumer-app .hero-copy h1 { margin: 15px 0 14px; font-size: clamp(40px, 4.2vw, 56px); font-weight: 750; line-height: 1.22; letter-spacing: -1.8px; }
+.consumer-app .hero-copy h1 > span, .consumer-app .wallet-heading h1 > span { color: var(--brand); }
+.consumer-app .hero-copy > p { color: #7b8077; font-size: 13px; line-height: 1.85; margin: 0 0 22px; }
+.consumer-app .hero-location { display: flex; align-items: center; width: 345px; max-width: 100%; gap: 12px; background: #fffefa; border: 1px solid #e6e4da; padding: 12px 14px; border-radius: 9px; text-align: left; transition: border-color .16s, box-shadow .16s; }
+.consumer-app .hero-location:hover { border-color: #e4b8a7; box-shadow: 0 4px 14px #9c75610d; }
+.consumer-app .location-icon { width: 38px; height: 38px; display: grid; place-items: center; color: var(--brand); background: #fff0e7; border-radius: 8px; }
+.consumer-app .hero-location-text { display: flex; flex-direction: column; gap: 4px; }
+.consumer-app .hero-location-text small { color: #92948b; font-size: 10px; }
+.consumer-app .hero-location-text strong { font-weight: 650; font-size: 14px; }
+.consumer-app .hero-location-change { display: flex; gap: 5px; align-items: center; margin-left: auto; font-size: 11px; color: #82867b; }
+.consumer-app .location-helper { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; font-size: 10px; color: #8a8d80; margin-top: 11px; line-height: 1.8; }
+.consumer-app .source-dot { background: #c09e64; height: 5px; width: 5px; border-radius: 50%; flex-shrink: 0; }
+.consumer-app .source-dot.real { background: #54785e; }
+.consumer-app .location-helper button { display: inline-flex; align-items: center; gap: 5px; padding: 0 0 0 9px; border: 0; background: none; color: var(--brand-dark); font-size: 10px; }
+.consumer-app .hero-visual { position: relative; isolation: isolate; overflow: hidden; height: 308px; background: #eaece3; border-radius: 10px; }
+.consumer-app .visual-caption { position: absolute; top: 24px; left: 25px; color: #56654f; font-size: 13px; font-weight: 750; line-height: 1.25; letter-spacing: 1px; z-index: 2; }
+.consumer-app .visual-orbit { position: absolute; width: 300px; height: 300px; border: 1px solid #d5d9cc; border-radius: 50%; top: 30px; left: 88px; }
+.consumer-app .orbit-two { width: 405px; height: 405px; left: 36px; top: -22px; }
+.consumer-app .visual-ticket { width: 170px; height: 224px; position: absolute; left: 50%; top: 42px; margin-left: -66px; background: #fffaf0; border-radius: 7px; transform: rotate(-9deg); box-shadow: 9px 13px 0 #2b493a14; padding: 16px 17px; border: 1px solid #fffef6; }
+.consumer-app .visual-ticket-top { display: flex; align-items: center; gap: 7px; color: var(--brand); font-weight: 700; }
+.consumer-app .visual-ticket-top span { font-size: 8px; letter-spacing: 1px; }
+.consumer-app .visual-ticket-tag { display: block; text-align: center; font-size: 8px; color: #a78c73; margin-top: 21px; }
+.consumer-app .visual-ticket > strong { display: block; text-align: center; color: var(--brand); font-weight: 650; font-size: 72px; letter-spacing: -5px; line-height: 1.25; }
+.consumer-app .visual-ticket > strong span { font-size: 20px; letter-spacing: -1px; margin-left: 2px; }
+.consumer-app .visual-ticket-line { border-top: 1px dashed #e5d9c5; position: relative; margin: 10px -17px 0; }
+.consumer-app .visual-ticket-line::before, .consumer-app .visual-ticket-line::after { content: ''; position: absolute; height: 13px; width: 13px; border-radius: 50%; background: #eaece3; top: -7px; }
+.consumer-app .visual-ticket-line::before { left: -7px; }
+.consumer-app .visual-ticket-line::after { right: -7px; }
+.consumer-app .visual-ticket-foot { margin-top: 13px; display: flex; align-items: center; justify-content: space-between; color: #6e7867; font-size: 12px; font-weight: 600; }
+.consumer-app .visual-pin { position: absolute; display: grid; place-items: center; background: #fbf9f0; border-radius: 13px; color: #687c5f; width: 54px; height: 54px; box-shadow: 0 7px 16px #354e3a09; }
+.consumer-app .pin-coffee { right: 33px; top: 32px; transform: rotate(12deg); }
+.consumer-app .pin-store { left: 34px; bottom: 57px; transform: rotate(-8deg); }
+.consumer-app .pin-food { right: 22px; bottom: 51px; width: 48px; height: 48px; color: #c78e62; transform: rotate(6deg); }
+.consumer-app .visual-bottom-caption { position: absolute; bottom: 15px; left: 25px; font-size: 9px; color: #89917b; letter-spacing: 2px; }
+.consumer-app .discovery-body { display: grid; grid-template-columns: minmax(0, 1fr) 272px; align-items: start; gap: 30px; }
+.consumer-app .discovery-results { min-width: 0; }
+.consumer-app .section-topline { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.consumer-app .section-eyebrow { color: #98a08f; font-size: 9px; letter-spacing: 1.8px; font-weight: 650; }
+.consumer-app .section-topline h2 { margin: 5px 0 0; font-size: 24px; font-weight: 720; letter-spacing: -.5px; display: flex; align-items: center; gap: 10px; }
+.consumer-app .count-badge { display: inline-grid; place-items: center; padding: 0 8px; min-width: 24px; height: 21px; border-radius: 5px; background: #eaece3; font-size: 11px; font-weight: 600; letter-spacing: 0; }
+.consumer-app .refresh-button { display: inline-flex; gap: 6px; align-items: center; border: 0; color: #7b8579; background: none; font-size: 11px; padding: 7px 0 7px 10px; white-space: nowrap; }
+.consumer-app .refresh-button:hover { color: var(--brand-dark); }
+.consumer-app .category-tabs { display: flex; gap: 8px; flex-wrap: wrap; border-bottom: 1px solid #e3e5da; padding-bottom: 17px; }
+.consumer-app .category-tabs button { border: 1px solid transparent; border-radius: 7px; background: transparent; color: #7e867b; padding: 8px 15px; font-size: 12px; transition: background .18s, color .18s; }
+.consumer-app .category-tabs button:hover { background: #ebece5; }
+.consumer-app .category-tabs button.active { color: #fffefa; background: #334d41; }
+.consumer-app .results-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 17px 0 18px; }
+.consumer-app .consumer-search { display: flex; align-items: center; gap: 7px; color: #92978b; max-width: 230px; min-width: 0; }
+.consumer-app .consumer-search input { background: none; border: 0; width: 100%; min-width: 0; padding: 4px 0; font-size: 11px; outline: 0; color: var(--ink); }
+.consumer-app .consumer-search input::placeholder { color: #989c90; }
+.consumer-app .consumer-search button { display: grid; place-items: center; background: none; border: 0; padding: 3px; color: #8c978a; }
+.consumer-app .results-controls { display: flex; gap: 17px; align-items: center; flex-shrink: 0; }
+.consumer-app .available-toggle { display: flex; align-items: center; gap: 5px; color: #798372; font-size: 10px; white-space: nowrap; cursor: pointer; }
+.consumer-app .available-toggle input { accent-color: #4d6a54; margin: 0; width: 12px; height: 12px; }
+.consumer-app .sort-control { display: flex; align-items: center; gap: 4px; color: #798372; }
+.consumer-app .sort-control select { background: transparent; border: 0; outline: 0; font-size: 10px; color: #667360; max-width: 92px; cursor: pointer; }
+.consumer-app .coupon-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.consumer-app .coupon-card { position: relative; background: #fffefb; border: 1px solid #e8e7df; border-radius: 10px; padding: 19px 21px 17px; --card-accent: #cd6c43; transition: box-shadow .18s, transform .18s; }
+.consumer-app .coupon-card:hover { box-shadow: 0 6px 20px #4f523509; transform: translateY(-2px); }
+.consumer-app .coupon-card.tone-coffee { --card-accent: #8a7051; }
+.consumer-app .coupon-card.tone-green { --card-accent: #668064; }
+.consumer-app .coupon-card.tone-blue { --card-accent: #648086; }
+.consumer-app .coupon-card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.consumer-app .category-stamp { display: inline-flex; align-items: center; gap: 6px; font-size: 10px; color: var(--card-accent); }
+.consumer-app .coupon-type { color: #9a9a8f; font-size: 9px; background: #f7f6ef; padding: 3px 6px; border-radius: 3px; }
+.consumer-app .coupon-status { display: inline-flex; align-items: center; gap: 3px; font-size: 9px; border-radius: 3px; padding: 3px 6px; background: #edf0e7; color: #698269; }
+.consumer-app .coupon-status.expired, .consumer-app .coupon-status.unavailable { color: #a5a396; background: #efeee8; }
+.consumer-app .coupon-status.upcoming { color: #a18550; background: #f5eedf; }
+.consumer-app .coupon-card-link { display: block; }
+.consumer-app .coupon-value-row { display: flex; gap: 13px; align-items: baseline; margin: 17px 0 9px; }
+.consumer-app .coupon-value { display: flex; align-items: baseline; color: var(--coupon-coral); white-space: nowrap; }
+.consumer-app .coupon-value strong { font-size: 48px; line-height: 1; letter-spacing: -2px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.consumer-app .value-prefix { font-size: 23px; margin-right: 2px; font-weight: 550; }
+.consumer-app .value-suffix { font-size: 19px; margin-left: 3px; font-weight: 550; }
+.consumer-app .coupon-threshold { font-size: 11px; color: #9c795e; }
+.consumer-app .coupon-card h3 { margin: 11px 0 13px; font-size: 15px; font-weight: 650; line-height: 1.5; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.consumer-app .coupon-store { display: flex; align-items: center; gap: 5px; color: #86907e; font-size: 10px; min-width: 0; }
+.consumer-app .coupon-store > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.consumer-app .coupon-store > svg { flex-shrink: 0; }
+.consumer-app .coupon-store strong { margin-left: auto; font-weight: 600; color: #68816d; white-space: nowrap; }
+.consumer-app .coupon-store-count { font-size: 9px; color: #a1a393; margin: 7px 0 0 19px; }
+.consumer-app .ticket-divider { border-top: 1px dashed #e7e5db; position: relative; margin: 17px -21px 15px; }
+.consumer-app .ticket-divider > span { position: absolute; height: 14px; width: 14px; border-radius: 50%; background: var(--paper); border: 1px solid #e8e7df; top: -7px; }
+.consumer-app .ticket-divider > span:first-child { left: -7px; border-top-color: transparent; border-left-color: transparent; transform: rotate(-45deg); }
+.consumer-app .ticket-divider > span:last-child { right: -7px; border-top-color: transparent; border-right-color: transparent; transform: rotate(45deg); }
+.consumer-app .coupon-card-bottom { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.consumer-app .coupon-validity { display: flex; flex-direction: column; gap: 4px; font-size: 9px; color: #8e9588; }
+.consumer-app .coupon-validity small { font-size: 9px; color: #b0b2a5; }
+.consumer-app .coupon-action { border: 1px solid var(--brand); display: inline-flex; gap: 8px; align-items: center; justify-content: center; border-radius: 5px; background: var(--brand); color: white; font-size: 11px; padding: 8px 12px; white-space: nowrap; line-height: 1.35; min-height: 34px; }
+.consumer-app .coupon-action:hover:not(:disabled) { background: var(--brand-dark); border-color: var(--brand-dark); }
+.consumer-app .coupon-action.outlined { background: transparent; border-color: #d9dfd3; color: #72836b; }
+.consumer-app .coupon-action.outlined:hover { background: #eff3e8; border-color: #b9c6ae; }
+.consumer-app .is-expired .coupon-value { color: #a9a596; }
+.consumer-app .is-expired .coupon-threshold { color: #aaa596; }
+.consumer-app .is-expired { background: #faf9f4; }
+.consumer-app .list-end { display: flex; align-items: center; justify-content: center; gap: 12px; color: #b3b4a7; font-size: 9px; padding: 30px 0 4px; }
+.consumer-app .list-end > span { width: 25px; height: 1px; background: #e0e3d7; }
+.consumer-app .discovery-aside { margin-top: 5px; display: flex; flex-direction: column; gap: 17px; }
+.consumer-app .neighborhood-card { padding: 25px; background: #ebeee4; border: 1px solid #e2e6d9; border-radius: 9px; }
+.consumer-app .neighborhood-card .section-eyebrow { font-size: 8px; color: #8a9680; }
+.consumer-app .neighborhood-card h3 { margin: 17px 0 12px; font-size: 27px; font-weight: 650; line-height: 1.45; letter-spacing: -.7px; color: #456047; }
+.consumer-app .neighborhood-card > p { font-size: 11px; color: #89927e; line-height: 1.9; margin: 0; }
+.consumer-app .neighborhood-stats { display: flex; gap: 32px; padding: 23px 0 21px; }
+.consumer-app .neighborhood-stats > div { display: flex; flex-direction: column; gap: 5px; }
+.consumer-app .neighborhood-stats strong { font-size: 29px; font-weight: 650; color: #577150; line-height: 1; }
+.consumer-app .neighborhood-stats span { font-size: 9px; color: #87927d; }
+.consumer-app .neighborhood-rule { border-top: 1px solid #dbe1d2; padding-top: 15px; display: flex; align-items: flex-start; gap: 6px; font-size: 9px; line-height: 1.7; color: #98a18c; }
+.consumer-app .neighborhood-rule svg { flex-shrink: 0; margin-top: 1px; }
+.consumer-app .wallet-promo { display: flex; gap: 10px; align-items: center; padding: 19px 16px; border: 1px solid #e7e4d8; border-radius: 9px; background: #f7f3e9; }
+.consumer-app .wallet-promo-icon { color: #b99767; }
+.consumer-app .wallet-promo h3 { font-size: 11px; margin: 0 0 5px; font-weight: 600; color: #87704f; }
+.consumer-app .wallet-promo p { font-size: 9px; color: #a89981; margin: 0; }
+.consumer-app .wallet-promo > svg { color: #aa9674; margin-left: auto; flex-shrink: 0; }
+.consumer-app .how-it-works { padding: 9px 8px; }
+.consumer-app .how-it-works h3 { font-size: 12px; color: #6f7a67; font-weight: 600; margin: 0 0 17px; }
+.consumer-app .how-it-works > div { display: flex; gap: 12px; margin-bottom: 17px; align-items: flex-start; }
+.consumer-app .how-it-works > div > span { border: 1px solid #dcdfd4; color: #919c83; padding: 4px; border-radius: 4px; font-size: 9px; font-weight: 550; line-height: 1; margin-top: 2px; }
+.consumer-app .how-it-works p { font-size: 11px; color: #7f8876; margin: 0; line-height: 1.4; }
+.consumer-app .how-it-works small { display: block; font-size: 9px; color: #adb19f; margin-top: 4px; }
+.consumer-app .consumer-button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border: 1px solid #dcded2; background: transparent; color: var(--ink); border-radius: 6px; font-size: 12px; font-weight: 550; line-height: 1.5; padding: 11px 19px; min-height: 42px; }
+.consumer-app .consumer-button.primary, .location-dialog .consumer-button.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+.consumer-app .consumer-button.primary:hover:not(:disabled), .location-dialog .consumer-button.primary:hover:not(:disabled) { background: var(--brand-dark); }
+.consumer-app .consumer-button.full-width, .location-dialog .consumer-button.full-width { width: 100%; }
+.consumer-app .consumer-empty { padding: 55px 20px; min-height: 325px; background: #fcfcf7; border: 1px dashed #dfe4d5; border-radius: 9px; text-align: center; }
+.consumer-app .empty-symbol { display: inline-grid; place-items: center; width: 76px; height: 76px; background: #eaf0e1; color: #8ca07a; border-radius: 50%; }
+.consumer-app .consumer-empty h3 { font-size: 17px; margin: 20px 0 10px; font-weight: 650; }
+.consumer-app .consumer-empty p { font-size: 12px; line-height: 1.8; color: #98a08c; margin: 0 auto 23px; max-width: 360px; }
+.consumer-app .error-empty .empty-symbol { background: #faeee2; color: #c18e62; }
+.consumer-app .coupon-skeleton { padding: 24px; height: 285px; background: #fcfcf8; border: 1px solid #e9e9e1; border-radius: 10px; }
+.consumer-app .coupon-skeleton > div { height: 15px; width: 65%; margin-bottom: 23px; border-radius: 4px; background: #e9ece2; animation: consumer-pulse 1.25s ease-in-out infinite alternate; }
+.consumer-app .coupon-skeleton > div:nth-child(2) { height: 48px; width: 43%; }
+.consumer-app .coupon-skeleton > div:nth-child(3) { width: 85%; }
+.consumer-app .coupon-skeleton > div:nth-child(4) { width: 100%; height: 33px; margin-top: 31px; }
+.consumer-app .inline-alert, .location-dialog .inline-alert { display: flex; gap: 8px; align-items: flex-start; padding: 11px 13px; font-size: 11px; line-height: 1.7; color: #9a694b; background: #fbede1; border: 1px solid #f2dcc7; border-radius: 6px; }
+.consumer-app .inline-alert svg, .location-dialog .inline-alert svg { flex-shrink: 0; margin-top: 1px; }
+.consumer-app .inline-alert button, .location-dialog .inline-alert button { border: 0; background: none; padding: 0; color: #b35e34; text-decoration: underline; white-space: nowrap; cursor: pointer; }
+.consumer-app .hero-alert { margin-top: 11px; max-width: 450px; }
+.consumer-footer { max-width: 1240px; margin: auto; border-top: 1px solid #e3e6db; padding: 24px 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px; color: #adb2a2; font-size: 9px; }
+.consumer-app .mobile-bottom-nav, .consumer-app .mobile-only { display: none; }
+.location-dialog { border-radius: 12px !important; padding: 23px 25px !important; max-width: calc(100vw - 32px); color: var(--ink); }
+.location-dialog .el-dialog__title { font-size: 21px; font-weight: 650; color: var(--ink); }
+.location-dialog .el-dialog__body { padding: 0; }
+.location-dialog .location-intro { color: #909480; font-size: 12px; line-height: 1.9; margin: 1px 0 24px; }
+.location-dialog .location-section-heading { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 600; margin-bottom: 11px; color: #62705c; }
+.location-dialog .subtle-label { font-weight: 400; font-size: 10px; color: #a7ad9a; }
+.location-dialog .demo-position-list { display: flex; flex-direction: column; gap: 9px; }
+.location-dialog .demo-position { display: flex; gap: 12px; width: 100%; align-items: center; border: 1px solid #e5e9dc; background: #fafcf7; padding: 14px 12px; border-radius: 7px; text-align: left; cursor: pointer; color: #7e8b72; }
+.location-dialog .demo-position.selected { border-color: #ceaa8b; background: #fcf4e9; color: #b98150; }
+.location-dialog .position-number { color: #a6b099; font-size: 11px; font-weight: 600; }
+.location-dialog .position-description { display: flex; flex-direction: column; gap: 5px; flex: 1; }
+.location-dialog .position-description strong { font-size: 13px; font-weight: 600; color: #59694f; }
+.location-dialog .position-description small { font-size: 10px; color: #95a089; }
+.location-dialog .real-location-block { margin-top: 25px; border-top: 1px solid #e4e8dc; padding-top: 21px; }
+.location-dialog .real-location-block > div { display: flex; gap: 7px; align-items: center; color: #6b7a5f; }
+.location-dialog .real-location-block strong { font-size: 13px; font-weight: 600; }
+.location-dialog .real-location-block p { color: #97a08c; font-size: 11px; line-height: 1.9; margin: 9px 0 14px; }
+.location-dialog .consumer-button { border: 0; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px; font-size: 12px; border-radius: 6px; cursor: pointer; }
+.location-dialog .consumer-button:disabled { opacity: .6; cursor: wait; }
+.location-dialog .location-error { margin-top: 15px; }
+.consumer-app .wallet-heading { display: flex; align-items: center; justify-content: space-between; padding: 48px 0 32px; }
+.consumer-app .wallet-heading h1 { font-size: 45px; line-height: 1.2; letter-spacing: -1px; margin: 17px 0 12px; font-weight: 720; }
+.consumer-app .wallet-heading p { color: #859079; font-size: 13px; margin: 0; }
+.consumer-app .wallet-heading-icon { position: relative; display: grid; place-items: center; width: 104px; height: 104px; border-radius: 20px; background: #eee9d9; color: #b7a278; transform: rotate(-7deg); margin-right: 25px; }
+.consumer-app .wallet-heading-icon > span { position: absolute; top: -8px; right: -7px; display: grid; place-items: center; min-width: 30px; height: 30px; padding: 0 6px; background: var(--brand); border: 4px solid var(--paper); border-radius: 50%; color: #fff; font-size: 13px; font-weight: 650; transform: rotate(7deg); }
+.consumer-app .wallet-identity { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 15px 17px; background: #eeeee5; border: 1px solid #e2e5d9; border-radius: 7px; margin-bottom: 29px; }
+.consumer-app .wallet-identity > div { display: flex; align-items: center; gap: 8px; color: #819374; font-size: 11px; }
+.consumer-app .wallet-identity strong { font-weight: 600; color: #6d7b60; margin-left: 5px; }
+.consumer-app .wallet-identity small { font-size: 10px; margin-left: 15px; color: #9da58d; }
+.consumer-app .wallet-tabs { display: flex; gap: 29px; border-bottom: 1px solid #dfe4d6; margin-bottom: 24px; }
+.consumer-app .wallet-tabs > button { display: flex; align-items: center; gap: 7px; background: none; border: 0; border-bottom: 2px solid transparent; padding: 0 1px 13px; margin-bottom: -1px; color: #8f9b82; font-size: 13px; white-space: nowrap; }
+.consumer-app .wallet-tabs > button.active { color: var(--brand-dark); border-bottom-color: var(--brand); font-weight: 600; }
+.consumer-app .wallet-tabs > button span { font-size: 10px; background: #e8edde; padding: 1px 5px; border-radius: 4px; font-weight: 500; color: #8b9a7b; }
+.consumer-app .wallet-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.consumer-app .wallet-note { margin: 26px 0 0; display: flex; gap: 8px; align-items: flex-start; color: #a1ab93; }
+.consumer-app .wallet-note svg { flex-shrink: 0; margin-top: 2px; }
+.consumer-app .wallet-note p { font-size: 11px; line-height: 1.9; margin: 0; }
+.consumer-app .detail-breadcrumb { display: flex; align-items: center; gap: 24px; padding: 30px 0 28px; color: #97a18a; font-size: 11px; }
+.consumer-app .detail-breadcrumb > a { display: flex; align-items: center; gap: 7px; color: #6e8064; }
+.consumer-app .detail-breadcrumb > span { border-left: 1px solid #d7e0cc; padding-left: 23px; }
+.consumer-app .detail-breadcrumb > button { margin-left: auto; }
+.consumer-app .coupon-detail-layout { display: grid; grid-template-columns: 315px minmax(0, 1fr); gap: 43px; align-items: start; }
+.consumer-app .detail-ticket-column { position: sticky; top: 25px; }
+.consumer-app .detail-ticket { border: 1px solid #e7decf; border-radius: 10px; background: #fffaf0; padding: 24px; }
+.consumer-app .detail-ticket-top { display: flex; align-items: center; justify-content: space-between; gap: 7px; font-size: 9px; color: #b59470; }
+.consumer-app .detail-ticket-top > span:first-child { display: flex; align-items: center; gap: 6px; color: #ba7755; font-weight: 600; letter-spacing: .8px; }
+.consumer-app .detail-ticket-value { display: flex; gap: 5px; justify-content: center; align-items: baseline; color: var(--coupon-coral); margin: 31px 0 6px; }
+.consumer-app .detail-ticket-value strong { font-size: 76px; font-weight: 650; letter-spacing: -3px; line-height: 1; }
+.consumer-app .detail-ticket-value > span { font-size: 29px; font-weight: 550; }
+.consumer-app .detail-ticket-threshold { text-align: center; font-size: 14px; color: #bd835b; margin: 13px 0 16px; }
+.consumer-app .detail-ticket-category { display: block; text-align: center; color: #baa081; font-size: 11px; }
+.consumer-app .detail-ticket-perforation { position: relative; margin: 27px -24px 22px; border-top: 1px dashed #dfd4bf; }
+.consumer-app .detail-ticket-perforation > span { position: absolute; height: 20px; width: 20px; border-radius: 50%; border: 1px solid #e7decf; background: var(--paper); top: -10px; }
+.consumer-app .detail-ticket-perforation > span:first-child { left: -10px; border-top-color: transparent; border-left-color: transparent; transform: rotate(-45deg); }
+.consumer-app .detail-ticket-perforation > span:last-child { right: -10px; border-top-color: transparent; border-right-color: transparent; transform: rotate(45deg); }
+.consumer-app .detail-stock > div:first-child { display: flex; align-items: center; justify-content: space-between; font-size: 10px; color: #b6a07f; }
+.consumer-app .detail-stock strong { color: #ba805b; font-weight: 500; }
+.consumer-app .stock-progress { height: 4px; background: #efe5d2; border-radius: 3px; overflow: hidden; margin: 10px 0 7px; }
+.consumer-app .stock-progress > span { display: block; background: #deaa81; height: 100%; }
+.consumer-app .detail-stock > small { color: #bfae91; font-size: 9px; }
+.consumer-app .detail-claim, .consumer-app .detail-claimed { margin-top: 22px; text-align: center; }
+.consumer-app .detail-claim > small, .consumer-app .detail-claimed > small { display: block; font-size: 10px; color: #b4a181; line-height: 1.6; margin-top: 11px; }
+.consumer-app .detail-claimed > span { display: flex; justify-content: center; gap: 5px; align-items: center; font-size: 11px; color: #7e925f; margin-bottom: 15px; }
+.consumer-app .claim-reason { font-size: 11px; line-height: 1.8; color: #ba8d6f; margin: 11px 0; }
+.consumer-app .detail-location { display: flex; gap: 10px; padding: 21px 10px; color: #96a185; }
+.consumer-app .detail-location > div { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; flex: 1; min-width: 0; }
+.consumer-app .detail-location small { display: block; flex-basis: 100%; font-size: 10px; color: #a2aa94; }
+.consumer-app .detail-location strong { font-size: 12px; font-weight: 550; color: #7b8c6c; }
+.consumer-app .detail-location button { display: flex; align-items: center; gap: 2px; font-size: 10px; color: #a88761; background: none; border: 0; padding: 0; margin-left: auto; }
+.consumer-app .detail-title { padding: 8px 0 25px; }
+.consumer-app .detail-title .hero-eyebrow { font-size: 9px; }
+.consumer-app .detail-title h1 { font-size: 29px; font-weight: 700; line-height: 1.5; letter-spacing: -.7px; margin: 13px 0 16px; }
+.consumer-app .detail-title-tags { display: flex; flex-wrap: wrap; gap: 9px; }
+.consumer-app .detail-title-tags > span { display: flex; align-items: center; gap: 5px; padding: 5px 7px; font-size: 10px; border: 1px solid #dfe5d5; color: #829574; border-radius: 4px; }
+.consumer-app .detail-rules { border-top: 1px solid #e2e6d8; padding: 21px 0 13px; }
+.consumer-app .detail-rules h2 { font-size: 15px; font-weight: 650; margin: 0 0 18px; }
+.consumer-app .detail-rules dl { margin: 0; }
+.consumer-app .detail-rules dl > div { display: grid; grid-template-columns: 65px minmax(0, 1fr); gap: 17px; font-size: 12px; margin-bottom: 14px; line-height: 1.9; }
+.consumer-app .detail-rules dt { color: #a6ad97; }
+.consumer-app .detail-rules dd { margin: 0; color: #7a876b; }
+.consumer-app .date-range-separator { display: inline-block; padding: 0 9px; color: #b3baa5; }
+.consumer-app .preserve-lines { white-space: pre-wrap; overflow-wrap: anywhere; }
+.consumer-app .detail-applicability { border: 1px solid #e1e6d7; border-radius: 8px; background: #fffefa; }
+.consumer-app .detail-tabs { display: flex; border-bottom: 1px solid #e8ebdf; padding: 0 23px; gap: 27px; }
+.consumer-app .detail-tabs > button { display: flex; align-items: center; gap: 8px; border: 0; border-bottom: 2px solid transparent; color: #9ba98b; background: none; padding: 17px 0 15px; font-size: 13px; }
+.consumer-app .detail-tabs > button.active { color: #8a744d; border-color: var(--brand); font-weight: 650; }
+.consumer-app .detail-tabs > button > span { font-size: 10px; background: #eef1e7; padding: 1px 5px; color: #96a386; border-radius: 4px; }
+.consumer-app .store-groups { padding: 20px 23px 10px; }
+.consumer-app .store-group-heading { display: flex; align-items: center; gap: 6px; margin-bottom: 7px; flex-wrap: wrap; }
+.consumer-app .nearby-dot { width: 5px; height: 5px; border-radius: 50%; background: #769867; }
+.consumer-app .store-group-heading h3 { font-size: 12px; color: #6b835b; margin: 0; font-weight: 600; }
+.consumer-app .store-group-heading > span:last-child { color: #a8b19c; font-size: 10px; margin-left: auto; }
+.consumer-app .detail-store { display: flex; gap: 10px; align-items: center; padding: 17px 0; border-bottom: 1px solid #f0f1e9; }
+.consumer-app .detail-store:last-child { border-bottom: 0; }
+.consumer-app .store-avatar { width: 39px; height: 39px; display: grid; place-items: center; background: #f1f3e9; color: #a3af91; border-radius: 6px; flex-shrink: 0; }
+.consumer-app .detail-store > div { flex: 1; min-width: 0; }
+.consumer-app .detail-store h4 { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font-size: 12px; color: #71865f; font-weight: 550; margin: 0 0 6px; }
+.consumer-app .store-open, .consumer-app .store-disabled { font-size: 8px; background: #eef3e6; color: #9aab85; padding: 1px 4px; border-radius: 3px; white-space: nowrap; }
+.consumer-app .store-disabled { background: #f2eee3; color: #ada08a; }
+.consumer-app .detail-store p { font-size: 10px; color: #aab29b; line-height: 1.6; margin: 0; }
+.consumer-app .store-distance { font-size: 11px; font-weight: 550; color: #7f986e; text-align: right; white-space: nowrap; }
+.consumer-app .store-distance small { display: block; margin-top: 5px; font-size: 9px; font-weight: 400; color: #b1baa1; }
+.consumer-app .outside-heading { margin-top: 20px; }
+.consumer-app .outside-heading h3 { color: #a39d87; }
+.consumer-app .muted-dot { background: #b4b39d; }
+.consumer-app .other-stores-note { font-size: 10px; color: #b3b4a2; line-height: 1.8; margin: 8px 0 0; }
+.consumer-app .disabled-store { opacity: .65; }
+.consumer-app .small-empty { color: #a4af93; font-size: 11px; line-height: 1.9; padding: 12px 0; margin: 0; }
+.consumer-app .small-empty button { border: 0; background: none; color: var(--brand-dark); padding: 0 0 0 8px; font-size: 11px; }
+.consumer-app .detail-products { padding: 16px 23px; }
+.consumer-app .products-intro { margin: 0 0 5px; font-size: 10px; color: #a5b093; line-height: 1.8; }
+.consumer-app .detail-product { display: flex; gap: 13px; padding: 16px 0; border-bottom: 1px solid #edf0e4; align-items: center; }
+.consumer-app .detail-product:last-child { border: 0; }
+.consumer-app .product-avatar { display: grid; place-items: center; width: 46px; height: 46px; background: #f3eee1; color: #baa988; border-radius: 6px; }
+.consumer-app .detail-product > div { flex: 1; min-width: 0; }
+.consumer-app .detail-product > div > span { font-size: 9px; color: #abb59a; }
+.consumer-app .detail-product h4 { color: #7e8c6f; font-size: 12px; font-weight: 550; margin: 5px 0 0; }
+.consumer-app .detail-product h4 small { color: #aaa98f; font-size: 9px; margin-left: 5px; }
+.consumer-app .detail-product > strong { font-size: 13px; font-weight: 600; color: #ad8b64; white-space: nowrap; }
+.consumer-app .detail-demo-note { display: flex; align-items: flex-start; gap: 6px; color: #aab59a; font-size: 10px; line-height: 1.8; margin-top: 18px; }
+.consumer-app .detail-demo-note > svg { flex-shrink: 0; margin-top: 1px; }
+.consumer-app .detail-loading { display: grid; grid-template-columns: 315px 1fr; gap: 43px; }
+.consumer-app .detail-loading .coupon-skeleton { height: 440px; }
+.consumer-app .detail-skeleton-content > div { margin: 30px 0; border-radius: 5px; height: 100px; background: #e9ece2; animation: consumer-pulse 1.25s ease-in-out infinite alternate; }
+.consumer-app .spinning { animation: consumer-spin 1.3s linear infinite; }
+@keyframes consumer-pulse { from { opacity: .45; } to { opacity: 1; } }
+@keyframes consumer-spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 1100px) {
+  .consumer-header-inner { gap: 35px; }
+  .consumer-app .header-actions { gap: 16px; }
+  .consumer-app .merchant-link { padding-left: 16px; }
+  .consumer-app .discovery-body { gap: 22px; grid-template-columns: minmax(0, 1fr) 235px; }
+  .consumer-app .neighborhood-card { padding: 21px; }
+  .consumer-app .coupon-card { padding-left: 17px; padding-right: 17px; }
+  .consumer-app .ticket-divider { margin-left: -17px; margin-right: -17px; }
+  .consumer-app .coupon-store-count { font-size: 8px; }
+  .consumer-app .coupon-value-row { gap: 9px; }
+  .consumer-app .coupon-value strong { font-size: 43px; }
+  .consumer-app .coupon-threshold { font-size: 10px; }
+  .consumer-app .wallet-promo { padding-left: 12px; padding-right: 12px; gap: 8px; }
+  .consumer-app .wallet-promo-icon { display: none; }
+  .consumer-app .coupon-detail-layout, .consumer-app .detail-loading { grid-template-columns: 280px minmax(0, 1fr); gap: 28px; }
+}
+@media (max-width: 900px) {
+  .consumer-header-inner { padding: 0 24px; gap: 28px; min-height: 78px; }
+  .consumer-app .desktop-nav { gap: 23px; }
+  .consumer-app .header-location > span:not(.mode-label) { max-width: 90px; overflow: hidden; text-overflow: ellipsis; }
+  .consumer-app .merchant-link { display: none; }
+  .consumer-main { padding: 0 24px 38px; }
+  .consumer-app .discovery-hero { gap: 25px; }
+  .consumer-app .hero-copy h1 { font-size: 43px; }
+  .consumer-app .hero-visual { height: 285px; }
+  .consumer-app .visual-caption { font-size: 10px; left: 17px; }
+  .consumer-app .visual-ticket { margin-left: -75px; top: 43px; }
+  .consumer-app .pin-coffee { right: 8px; top: 28px; width: 43px; height: 43px; }
+  .consumer-app .pin-food { right: 7px; bottom: 42px; width: 40px; height: 40px; }
+  .consumer-app .pin-store { left: 9px; bottom: 60px; width: 43px; height: 43px; }
+  .consumer-app .discovery-body { grid-template-columns: 1fr; }
+  .consumer-app .discovery-aside { display: none; }
+  .consumer-app .coupon-card { padding: 20px 22px; }
+  .consumer-app .ticket-divider { margin-left: -22px; margin-right: -22px; }
+  .consumer-app .coupon-value strong { font-size: 49px; }
+  .consumer-app .coupon-threshold { font-size: 12px; }
+  .consumer-app .coupon-store-count { font-size: 10px; }
+  .consumer-app .coupon-store { font-size: 11px; }
+  .consumer-app .wallet-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .consumer-app .coupon-detail-layout, .consumer-app .detail-loading { grid-template-columns: 250px minmax(0, 1fr); gap: 24px; }
+  .consumer-app .detail-ticket { padding: 20px; }
+  .consumer-app .detail-ticket-perforation { margin-left: -20px; margin-right: -20px; }
+  .consumer-app .detail-title h1 { font-size: 24px; }
+  .consumer-app .detail-rules dl > div { grid-template-columns: 54px minmax(0, 1fr); gap: 10px; font-size: 11px; }
+  .consumer-app .detail-store { flex-wrap: wrap; }
+  .consumer-app .store-distance { margin-left: 49px; display: flex; gap: 8px; align-items: center; }
+  .consumer-app .store-distance small { margin-top: 0; }
+}
+@media (max-width: 650px) {
+  .consumer-header-inner { min-height: 70px; padding: 0 20px; gap: 15px; }
+  .consumer-app .brand-symbol { width: 34px; height: 37px; border-radius: 9px 9px 9px 3px; }
+  .consumer-app .brand-symbol svg { width: 21px; }
+  .consumer-app .brand-name { font-size: 21px; }
+  .consumer-app .brand-en { font-size: 6px; letter-spacing: .9px; }
+  .consumer-app .desktop-nav { display: none; }
+  .consumer-app .header-location { font-size: 10px; gap: 4px; }
+  .consumer-app .header-location > span:not(.mode-label) { max-width: 95px; }
+  .consumer-app .header-location > svg:first-child { width: 13px; }
+  .consumer-main { padding: 0 20px 28px; }
+  .consumer-app .discovery-hero { grid-template-columns: 1fr; padding: 29px 0 28px; min-height: auto; gap: 0; }
+  .consumer-app .hero-visual { display: none; }
+  .consumer-app .hero-eyebrow { font-size: 9px; letter-spacing: 1.5px; gap: 7px; }
+  .consumer-app .hero-copy h1 { font-size: 39px; line-height: 1.25; margin-top: 13px; margin-bottom: 13px; letter-spacing: -1px; }
+  .consumer-app .hero-copy h1 > br { display: block; }
+  .consumer-app .hero-copy h1 > span { white-space: nowrap; }
+  .consumer-app .hero-copy > p { font-size: 12px; line-height: 1.9; margin-bottom: 19px; }
+  .consumer-app .hero-location { width: 100%; padding: 13px 14px; }
+  .consumer-app .hero-location-text strong { font-size: 14px; }
+  .consumer-app .location-helper { margin-top: 9px; font-size: 9px; gap: 4px; }
+  .consumer-app .location-helper button { font-size: 9px; padding-left: 4px; }
+  .consumer-app .location-helper, .consumer-app .hero-location-text small { color: #747e69; }
+  .consumer-app .coupon-store, .consumer-app .coupon-store-count { color: #758169; }
+  .consumer-app .coupon-validity, .consumer-app .coupon-validity small { color: #7d856e; }
+  .consumer-app .coupon-type { color: #828970; }
+  .consumer-app .wallet-note, .consumer-app .detail-demo-note { color: #7d896e; }
+  .consumer-app .detail-store p, .consumer-app .other-stores-note, .consumer-app .products-intro { color: #839073; }
+  .consumer-app .section-topline { margin-bottom: 17px; }
+  .consumer-app .section-topline h2 { font-size: 22px; }
+  .consumer-app .section-eyebrow { font-size: 8px; }
+  .consumer-app .category-tabs { gap: 5px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 14px; }
+  .consumer-app .category-tabs::-webkit-scrollbar { display: none; }
+  .consumer-app .category-tabs button { padding: 8px 12px; font-size: 11px; white-space: nowrap; flex-shrink: 0; }
+  .consumer-app .results-toolbar { align-items: center; padding: 14px 0 17px; gap: 6px; }
+  .consumer-app .results-controls { gap: 9px; }
+  .consumer-app .available-toggle { font-size: 9px; gap: 3px; }
+  .consumer-app .consumer-search { max-width: 155px; gap: 5px; }
+  .consumer-app .consumer-search input { font-size: 10px; }
+  .consumer-app .sort-control select { font-size: 9px; max-width: 82px; }
+  .consumer-app .sort-control > svg { display: none; }
+  .consumer-app .coupon-grid, .consumer-app .wallet-grid { grid-template-columns: minmax(0, 1fr); gap: 17px; }
+  .consumer-app .coupon-card { padding: 19px 22px 18px; }
+  .consumer-app .coupon-value strong { font-size: 52px; }
+  .consumer-app .coupon-value-row { margin-top: 14px; gap: 14px; }
+  .consumer-app .coupon-card h3 { font-size: 16px; margin-top: 10px; }
+  .consumer-app .category-stamp { font-size: 11px; }
+  .consumer-app .coupon-type, .consumer-app .coupon-status { font-size: 10px; }
+  .consumer-app .coupon-store { font-size: 11px; }
+  .consumer-app .coupon-store-count { font-size: 10px; }
+  .consumer-app .coupon-validity, .consumer-app .coupon-validity small { font-size: 10px; }
+  .consumer-app .coupon-action { font-size: 12px; min-height: 38px; padding: 8px 15px; }
+  .consumer-app .ticket-divider { margin-top: 17px; }
+  .consumer-app .mobile-only { display: initial; }
+  .consumer-footer { flex-direction: column; gap: 8px; padding: 22px 20px 98px; text-align: center; font-size: 9px; }
+  .consumer-app .mobile-bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; display: flex; background: #fffefaf5; border-top: 1px solid #e4e7db; padding: 10px 15px calc(9px + env(safe-area-inset-bottom)); z-index: 100; }
+  .consumer-app .mobile-bottom-nav a { display: flex; flex: 1; flex-direction: column; gap: 5px; align-items: center; font-size: 10px; color: #a5ac98; }
+  .consumer-app .mobile-bottom-nav a.active { color: var(--brand-dark); font-weight: 600; }
+  .consumer-app .consumer-empty { padding: 38px 18px; min-height: 280px; }
+  .consumer-app .consumer-empty h3 { font-size: 16px; }
+  .consumer-app .consumer-empty p { font-size: 11px; }
+  .consumer-app .wallet-heading { padding: 31px 0 26px; }
+  .consumer-app .wallet-heading h1 { font-size: 35px; margin-top: 15px; }
+  .consumer-app .wallet-heading p { font-size: 11px; max-width: 210px; line-height: 1.8; }
+  .consumer-app .wallet-heading-icon { width: 72px; height: 72px; margin-right: 5px; border-radius: 14px; }
+  .consumer-app .wallet-heading-icon > svg { width: 37px; }
+  .consumer-app .wallet-identity { padding: 12px; margin-bottom: 23px; gap: 4px; }
+  .consumer-app .wallet-identity small { display: block; margin: 4px 0 0; font-size: 9px; }
+  .consumer-app .wallet-identity > div { gap: 7px; font-size: 10px; }
+  .consumer-app .wallet-identity .refresh-button { font-size: 10px; gap: 4px; }
+  .consumer-app .wallet-tabs { gap: 24px; overflow-x: auto; }
+  .consumer-app .wallet-tabs > button { font-size: 12px; gap: 6px; }
+  .consumer-app .wallet-tabs > button span { font-size: 9px; }
+  .consumer-app .wallet-note p { font-size: 10px; }
+  .consumer-app .detail-breadcrumb { padding: 23px 0; gap: 15px; font-size: 10px; }
+  .consumer-app .detail-breadcrumb > span { padding-left: 15px; }
+  .consumer-app .coupon-detail-layout, .consumer-app .detail-loading { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .consumer-app .detail-ticket-column { position: static; }
+  .consumer-app .detail-ticket { padding: 23px; }
+  .consumer-app .detail-ticket-value { margin-top: 24px; }
+  .consumer-app .detail-ticket-value strong { font-size: 76px; }
+  .consumer-app .detail-ticket-perforation { margin: 22px -23px 18px; }
+  .consumer-app .detail-location { padding-bottom: 7px; }
+  .consumer-app .detail-title { padding: 10px 0 21px; }
+  .consumer-app .detail-title h1 { font-size: 26px; }
+  .consumer-app .detail-title-tags { gap: 6px; }
+  .consumer-app .detail-title-tags > span { font-size: 9px; padding: 5px 6px; }
+  .consumer-app .detail-rules dl > div { grid-template-columns: 55px minmax(0, 1fr); gap: 12px; font-size: 11px; }
+  .consumer-app .date-range-separator { display: block; padding: 1px 0; }
+  .consumer-app .detail-tabs { padding: 0 18px; gap: 26px; }
+  .consumer-app .store-groups, .consumer-app .detail-products { padding-left: 17px; padding-right: 17px; }
+  .consumer-app .detail-store { flex-wrap: nowrap; gap: 9px; }
+  .consumer-app .store-distance { display: block; margin-left: 0; font-size: 10px; }
+  .consumer-app .store-distance small { margin-top: 5px; font-size: 8px; }
+  .consumer-app .detail-store h4 { font-size: 11px; }
+  .consumer-app .detail-store p { font-size: 9px; }
+  .consumer-app .store-avatar { width: 33px; height: 35px; }
+  .consumer-app .detail-demo-note { font-size: 9px; }
+}
+@media (max-width: 370px) {
+  .consumer-main { padding-left: 16px; padding-right: 16px; }
+  .consumer-app .hero-copy h1 { font-size: 34px; }
+  .consumer-app .results-toolbar { flex-wrap: wrap; gap: 11px; }
+  .consumer-app .results-controls { margin-left: auto; }
+  .consumer-app .wallet-tabs { gap: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .consumer-app *, .consumer-app *::before, .consumer-app *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .consumer-app .coupon-card:hover { transform: none; }
+}

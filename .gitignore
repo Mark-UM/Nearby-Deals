@@ -1,0 +1,30 @@
+# Runtime dependencies and build output
+node_modules/
+frontend/dist/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+# Local data and secrets
+backend/data/*
+!backend/data/.gitkeep
+*.db
+*.db-shm
+*.db-wal
+*.sqlite*
+.env
+.env.*
+!.env.example
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+# Local browser artifacts
+test-results/
+playwright-report/
+artifacts/
