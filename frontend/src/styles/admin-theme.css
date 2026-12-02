@@ -1,0 +1,37 @@
+:root {
+  --el-color-primary: #c44423;
+  --el-color-primary-light-3: #d6694e;
+  --el-color-primary-light-5: #e48f79;
+  --el-color-primary-light-7: #f0b8aa;
+  --el-color-primary-light-8: #f5cfc5;
+  --el-color-primary-light-9: #fdf0ec;
+  --el-color-primary-dark-2: #a63618;
+  --el-border-radius-base: 8px;
+  --el-font-family: inherit;
+  --el-color-success: #477a5b;
+  --el-text-color-primary: #263631;
+}
+
+.el-dialog {
+  max-width: calc(100vw - 28px);
+}
+
+.el-message-box {
+  max-width: calc(100vw - 32px);
+}
+
+.el-message {
+  max-width: calc(100vw - 24px);
+}
+
+.el-select {
+  width: 100%;
+}
+
+.el-table .cell {
+  word-break: normal;
+}
+
+.el-overlay-dialog {
+  overscroll-behavior: contain;
+}

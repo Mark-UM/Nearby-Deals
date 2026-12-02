@@ -278,6 +278,34 @@ class CoreAPITests(unittest.TestCase):
         self.assertEqual(wallet["claim_id"], claim["id"])
         self.assertEqual(wallet["claimed_at"], claim["claimed_at"])
 
+    def test_wallet_supports_optional_coordinates_for_distance(self):
+        coupon = self.create_coupon()
+        self.assertEqual(self.claim(coupon["id"]).status_code, 201)
+        no_coords = self.client.get("/api/me/coupons").json()["items"][0]
+        self.assertIsNone(no_coords["nearest_store"])
+        self.assertIsNone(no_coords["stores"][0]["distance_km"])
+        with_coords = self.client.get("/api/me/coupons", params={"lat": 0, "lng": 0}).json()["items"][0]
+        self.assertIsNotNone(with_coords["nearest_store"])
+        self.assertEqual(with_coords["nearest_store"]["distance_km"], 0)
+        self.assertEqual(with_coords["stores"][0]["distance_km"], 0)
+        self.assertEqual(self.client.get("/api/me/coupons", params={"lat": 0}).status_code, 422)
+
+    def test_admin_stores_and_products_report_coupon_count(self):
+        stores_before = self.client.get("/api/admin/stores").json()["items"]
+        products_before = self.client.get("/api/admin/products").json()["items"]
+        self.assertEqual(stores_before[0]["coupon_count"], 0)
+        self.assertEqual(products_before[0]["coupon_count"], 0)
+        coupon = self.create_coupon()
+        stores_mid = self.client.get("/api/admin/stores").json()["items"]
+        products_mid = self.client.get("/api/admin/products").json()["items"]
+        self.assertEqual(stores_mid[0]["coupon_count"], 1)
+        self.assertEqual(products_mid[0]["coupon_count"], 1)
+        self.assertEqual(self.client.delete(f"/api/admin/coupons/{coupon['id']}").status_code, 200)
+        stores_after = self.client.get("/api/admin/stores").json()["items"]
+        products_after = self.client.get("/api/admin/products").json()["items"]
+        self.assertEqual(stores_after[0]["coupon_count"], 0)
+        self.assertEqual(products_after[0]["coupon_count"], 0)
+
 
 class DemoAndClockTests(unittest.TestCase):
     def test_seed_is_idempotent_preserves_changes_and_explicit_reset_restores(self):

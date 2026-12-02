@@ -127,9 +127,9 @@ def create_app(db_path=None, seed_data=True):
             return service.claim_coupon(conn, coupon_id, consumer_id, (data.lat, data.lng))
 
     @app.get("/api/me/coupons")
-    def my_coupons(consumer_id: str = Depends(get_consumer)):
+    def my_coupons(position=Depends(optional_position), consumer_id: str = Depends(get_consumer)):
         with db.transaction() as conn:
-            return service.wallet(conn, consumer_id)
+            return service.wallet(conn, consumer_id, position)
 
     @app.get("/api/admin/overview")
     def admin_overview():
@@ -166,7 +166,9 @@ def create_app(db_path=None, seed_data=True):
     @app.get("/api/admin/stores")
     def list_stores():
         with db.transaction() as conn:
-            items = [dict(row) for row in conn.execute("SELECT * FROM stores ORDER BY id")]
+            items = [dict(row) for row in conn.execute(
+                "SELECT s.*, (SELECT COUNT(*) FROM coupon_stores cs WHERE cs.store_id = s.id) AS coupon_count FROM stores s ORDER BY s.id"
+            )]
             return {"items": items, "total": len(items)}
 
     @app.post("/api/admin/stores", status_code=201)
@@ -192,7 +194,9 @@ def create_app(db_path=None, seed_data=True):
     @app.get("/api/admin/products")
     def list_products():
         with db.transaction() as conn:
-            items = [dict(row) for row in conn.execute("SELECT * FROM products ORDER BY id")]
+            items = [dict(row) for row in conn.execute(
+                "SELECT p.*, (SELECT COUNT(*) FROM coupon_products cp WHERE cp.product_id = p.id) AS coupon_count FROM products p ORDER BY p.id"
+            )]
             return {"items": items, "total": len(items)}
 
     @app.post("/api/admin/products", status_code=201)

@@ -152,13 +152,13 @@ def claim_coupon(conn, coupon_id, consumer_id, position):
     }
 
 
-def wallet(conn, consumer_id):
+def wallet(conn, consumer_id, position=None):
     now = utc_now()
     rows = conn.execute(
         "SELECT c.* FROM coupons c JOIN coupon_claims cc ON cc.coupon_id = c.id WHERE cc.consumer_id = ? ORDER BY cc.claimed_at DESC, cc.id DESC",
         (consumer_id,),
     ).fetchall()
-    items = [serialize_coupon(conn, row, consumer_id, now=now) for row in rows]
+    items = [serialize_coupon(conn, row, consumer_id, position=position, now=now) for row in rows]
     for item in items:
         # Inventory does not invalidate a coupon that was already obtained.
         if item["end_at"] <= timestamp(now):
